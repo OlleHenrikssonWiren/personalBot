@@ -147,28 +147,3 @@ function loadCurrentGame() {
 //}, 3000);
 client.login(process.env.TOKEN);
 
-
-/*
-https://developer.riotgames.com/apis#account-v1/GET_getByPuuid . Get player for match history
-
-https://developer.riotgames.com/apis#account-v1/GET_getByRiotId . GET ID FROM PLAYERTAG
-
-// froztik#1902                             NRWSX0zauMUS4d0unWriLJ0CTnC_0tjMcfL2Qfrcs4AREqT36jISthz2uhYF__-5hTDs9Wdw00rgKw
-// wildknife7#EUW                           7HJFjo9YTRislDUB6JUzM9W1ymPgJ5g9SF16mr6Wma-6qxIvT1egFSTdPpBpkiDDmPuGa6w8aVQSxA
-// fatmansballlover#EUW                     tUrRe6k2NCLwRU54vj2M2BcF23x9jOBgX4N6Alen1wzSXj0XlTLrpG9093eFrReM9unuoSeAFJFUkQ 
-// foureskingaming#2456                     
-// yowhatthefucc#EUW
-// Schnible#DOOR
-// Haeqaevi#EUW
-// Glock5UCCY#EUW
-
-https://europe.api.riotgames.com/lol/match/v5/matches/by-puuid/"PUUID HERE"/ids?start=0&count=20&api_key=RGAPI-cfc1c653-767a-4e7f-a0f9-1c6f6a7602a1
-
-senaste 20 gamesen
-
-
-
-SENASTE GAMET
-https://europe.api.riotgames.com/lol/match/v5/matches/"MATCH ID HERE"?api_key=RGAPI-cfc1c653-767a-4e7f-a0f9-1c6f6a7602a1
-
-*/
