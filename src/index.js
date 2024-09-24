@@ -1,5 +1,7 @@
 require("dotenv").config();
+const { EmbedBuilder } = require('discord.js');
 const { Client, IntentsBitField} = require("discord.js");
+const { ActionRowBuilder, ButtonBuilder, ButtonStyle, SlashCommandBuilder } = require('discord.js');
 
 const client = new Client( {
     intents: [
@@ -78,14 +80,7 @@ for (let i = 0; i < players.length; i++) {
         })
 }
 
-client.on("messageCreate", (message) => {
-    if (message.author.bot) {
-        return;
-    }
-    if (message.content === "69balls") {
-        message.reply("hogrider")
-    }
-})
+
 
    client.on("messageCreate", (message) => {
     if (message.author.bot) {
@@ -95,10 +90,66 @@ client.on("messageCreate", (message) => {
     if (message.content === "!game " + players[i].name) {
         targetPlayer = players[i].uuid
         callFetchGames()
+        let embedGame;
+        let embedNext;
+        
         setTimeout(() => {
-        message.reply("Last game " + players[i].name + " played " + lastCharacter + " and stared at a grey screen for " + totalDeadTime + "seconds")
-        resetVars()    
-        }, 500);
+            
+        
+        let currentGameOn = currentGame;
+        let lastCharacterOn = lastCharacter;
+        let targetPlayerOn = targetPlayer;
+        let totalDeadTimeOn = totalDeadTime; 
+        let xOn = x;
+        let currentGamePlayerOn = currentGamePlayer;
+        }, 300);
+        setTimeout(() => {
+        //message.reply("Last game " + players[i].name + " played " + lastCharacter + " and stared at a grey screen for " + totalDeadTime + "seconds")
+        embedGame = new EmbedBuilder()
+        .setTitle("Peed Game Tracker")
+        .addFields(
+            {
+            name: "Played",
+            value: "players[i].name",
+            inline: true
+            },
+            {
+            name: "Champion played",
+            value: "lastCharacter + \n\n**  **",
+            inline: true
+            },
+            {
+            name: "Time spent away from Leauge",
+            value: "Hoppas du kan räkna ut det!!!!\n\n** **",
+            inline: false
+            },
+            {
+            name: "Time stared at gray screen",
+            value: totalDeadTimeOn,
+            inline: false
+            },
+        )
+        .setImage("https://media.discordapp.net/attachments/968603285953060955/1287842067405344869/Earl_the_Divine.png?ex=66f303e3&is=66f1b263&hm=6d2fce0e68cacd0caaa1676423f2a4f7eb35184d0b1f5e4e5656f04d1cb2b031&=&format=webp&quality=lossless&width=675&height=675")
+        .setColor("#008080")
+        .setTimestamp();
+        
+        embedNext = new EmbedBuilder()
+        .setDescription("FF")
+    }, 500);
+    setTimeout(() => {
+    message.reply(
+                { embeds: [
+                    embedGame,
+                    embedNext
+                ] },
+            
+            );    
+    }, 1000);
+    setTimeout(() => {
+    resetVars()     
+     }, 1200);
+           
+        
         
     }
     }
@@ -141,6 +192,57 @@ function loadCurrentGame() {
             }
             });
 }
+/**
+client.on("messageCreate", (message) => {
+    if (message.author.bot) {
+        return;
+    }
+    if (message.content === "69test") {
+        console.log("69test")
+        const embedGame = new EmbedBuilder()
+  .setTitle("Peed Game Tracker")
+  .addFields(
+    {
+      name: "Gamemode",
+      value: "Summoners' Rift",
+      inline: true
+    },
+    {
+      name: "Champion played",
+      value: "Cho' Gath\n\n**  **",
+      inline: true
+    },
+    {
+      name: "Time spent away from Leauge",
+      value: "Hoppas du kan räkna ut det!!!!\n\n** **",
+      inline: false
+    },
+    {
+      name: "Kanske kommer vara en knapp",
+      value: "hogrider",
+      inline: false
+    },
+  )
+  .setImage("https://media.discordapp.net/attachments/968603285953060955/1287842067405344869/Earl_the_Divine.png?ex=66f303e3&is=66f1b263&hm=6d2fce0e68cacd0caaa1676423f2a4f7eb35184d0b1f5e4e5656f04d1cb2b031&=&format=webp&quality=lossless&width=675&height=675")
+  .setColor("#008080")
+  .setTimestamp();
+  
+  const embedNext = new EmbedBuilder()
+  .setDescription("FF")
+    message.reply(
+        { embeds: [
+            embedGame,
+            embedNext
+        ] },
+    
+    );
+
+    }
+})
+/* */
+
+
+
 
 //setInterval(() => {
     console.log(players)
