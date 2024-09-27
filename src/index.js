@@ -68,7 +68,7 @@ let players = [
 
 for (let i = 0; i < players.length; i++) {
    let fetchUUID = fetch(
-    "https://europe.api.riotgames.com/riot/account/v1/accounts/by-riot-id/" + players[i].name + "/" + players[i].tag + "?api_key=RGAPI-cfc1c653-767a-4e7f-a0f9-1c6f6a7602a1");
+    "https://europe.api.riotgames.com/riot/account/v1/accounts/by-riot-id/" + players[i].name + "/" + players[i].tag + "?api_key=RGAPI-f87e89b9-3343-4223-bf6c-c06560662396");
         
     // FetchRes is the promise to resolve
     // it by using.then() method
@@ -125,7 +125,7 @@ for (let i = 0; i < players.length; i++) {
             },
             {
             name: "Time stared at gray screen",
-            value: totalDeadTimeOn,
+            value: "totalDeadTimeOn",
             inline: false
             },
         )
@@ -157,7 +157,7 @@ for (let i = 0; i < players.length; i++) {
 
 function callFetchGames() {
     let fetchGames = fetch(
-    "https://europe.api.riotgames.com/lol/match/v5/matches/by-puuid/" + targetPlayer + "/ids?start=0&count=20&api_key=RGAPI-cfc1c653-767a-4e7f-a0f9-1c6f6a7602a1");
+    "https://europe.api.riotgames.com/lol/match/v5/matches/by-puuid/" + targetPlayer + "/ids?start=0&count=20&api_key=RGAPI-f87e89b9-3343-4223-bf6c-c06560662396");
     console.log("HELL=?")   
     // FetchRes is the promise to resolve
     // it by using.then() method
@@ -173,7 +173,7 @@ function callFetchGames() {
 
 function loadCurrentGame() {
     let fetchCurrentGame = fetch(
-        "https://europe.api.riotgames.com/lol/match/v5/matches/"+ currentGame +"?api_key=RGAPI-cfc1c653-767a-4e7f-a0f9-1c6f6a7602a1");
+        "https://europe.api.riotgames.com/lol/match/v5/matches/"+ currentGame +"?api_key=RGAPI-f87e89b9-3343-4223-bf6c-c06560662396");
         fetchCurrentGame.then(res =>
             res.json()).then(d => {
                 console.log(d)
