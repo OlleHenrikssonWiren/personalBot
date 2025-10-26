@@ -53,15 +53,19 @@ module.exports = {
     name: 'bg',
     description: 'What is Olles Blood Sugar',
     async execute(message, args) {
-        let values = [];
-        fetch(process.env.SERVER_URL+"/glucose")
-            .then(res => res.json())
-            .then(data => {
+        try {
+            const res = await  fetch(process.env.SERVER_URL+"/glucose")
+
+            if (!res.ok) {
+                return message.channel.send("Could not retrieve any data (HTTP error)");
+            }
+        
+            const data = await res.json();
+            
                 console.log(`Glucose: ${data.value_mmol} mmol/L`);
                 console.log(`Trend: ${data.trend}`);
                 //values[0] = data.value_mmol;
                 //values[1] = data.trend;
-                console.log(values)
                 let obj = { // object for all relevent imaging and shit
                     "trend": JSON.parse(data.trend_value),
                     "mmol": JSON.parse(data.value_mmol),
@@ -108,11 +112,13 @@ module.exports = {
                     })
                 .setTimestamp();
 
-                message.reply({ embeds: [embed] });
-            })
-            .catch(err => {
-                message.channel.send("Could not retrieve any data")
+                await message.reply({ embeds: [embed] });
+            }
+
+            catch(err) {
                 console.log(err)
-            });
+                await message.channel.send("Could not retrieve any data")
+                
+            };
     },
 };
