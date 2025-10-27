@@ -3,6 +3,8 @@ const { EmbedBuilder } = require('discord.js');
 const { Client, IntentsBitField} = require("discord.js");
 const { ActionRowBuilder, ButtonBuilder, ButtonStyle, SlashCommandBuilder } = require('discord.js');
 const fs = require("fs");
+const dns = require("dns");
+const {URL} = require("url");
 
 const TOKEN = process.env.DISCORD_TOKEN;
 

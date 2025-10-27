@@ -54,6 +54,7 @@ module.exports = {
     description: 'What is Olles Blood Sugar',
     async execute(message, args) {
         try {
+            console.log("here")
             const res = await  fetch(process.env.SERVER_URL+"/glucose")
 
             if (!res.ok) {
