@@ -21,6 +21,10 @@ client.commands = new Map();
 
 const commandFiles = fs.readdirSync("./src/commands").filter(file => file.endsWith(".js"));
 
+const submitCommand = require("./commands/submit.js");
+
+const pendingSubmissions = {};
+
 for (const file of commandFiles) {
     const command = require(`./commands/${file}`);
     client.commands.set(command.name, command);
@@ -50,4 +54,10 @@ client.on('messageCreate', message => {
         message.channel.send('Pong!');
     }
 });
+
+// Forward button interactions to submit.js handler
+client.on("interactionCreate", async (interaction) => {
+    await submitCommand.handleButtonInteraction(interaction);
+});
+
 

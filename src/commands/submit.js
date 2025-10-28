@@ -1,9 +1,11 @@
 
-const {EmbedBuilder} = require("discord.js");
+const { EmbedBuilder, ActionRowBuilder, ButtonBuilder, ButtonStyle } = require("discord.js")
 const fs = require("fs");
 const dns = require("dns");
 const path = require("path");
 const { randomUUID } = require("crypto");
+
+const pendingSubmissions = {}; // top-level, accessible by all functions
 
 module.exports = {
     name: "submit",
@@ -18,15 +20,81 @@ module.exports = {
                 return await message.reply("Invalid link or unsafe Image!");
             }
             //console.log("validation complete, calling storeJSON...");
-            storeJSON(message, msgUrl);
-            console.log("after storeJSON");
-            await message.reply("Image added to the pool!");
+
+            // Create the new message HERE!!!
+            const tiers = ["Very Low", "Low", "Normal", "High", "Very High"];
+            const embed = new EmbedBuilder()
+                .setTitle("Image Submission")
+                .setDescription("Select the bloodsugar level for this submission:")
+                .setColor("Blue")
+                .setFooter({ text: `Submitted by ${message.author.globalName || message.author.username}` })
+                .setTimestamp();
+
+            const buttons = tiers.map(tier =>
+                new ButtonBuilder()
+                    .setCustomId(`tier_${tier.toLowerCase().replace(/\s+/g, "_")}`)
+                    .setLabel(tier)
+                    .setStyle(ButtonStyle.Primary)
+            );
+
+            const row = new ActionRowBuilder().addComponents(buttons);
+
+            const sentMessage = await message.channel.send({
+                embeds: [embed],
+                components: [row],
+            });
+
+            // Store in memory until user clicks a tier
+            pendingSubmissions[sentMessage.id] = {
+                url: msgUrl,
+                author: message.author.globalName || message.author.username,
+                authorId: message.author.id
+            };
+
+            await message.reply("Image submitted! Click a level fitting the image.");
+
         }
         catch (err) {
             console.log(err)
         }
+    },
+    // Button interaction handler
+    async handleButtonInteraction(interaction) {
+        if (!interaction.isButton()) return;
+        if (!interaction.customId.startsWith("tier_")) return;
+
+        const msgId = interaction.message.id;
+        const submission = pendingSubmissions[msgId];
+        if (!submission) {
+            return interaction.reply({ content: "Submission not found or already processed.", ephemeral: true });
+        }
+
+        const tier = interaction.customId.split("_")[1]; // e.g., "very_low"
+
+        // Save to JSON
+        storeJSON(submission, tier);
+
+        // Disable buttons after selection
+        const disabledRow = new ActionRowBuilder().addComponents(
+        interaction.message.components[0].components.map(btn => 
+        new ButtonBuilder()
+            .setCustomId(btn.customId)
+            .setLabel(btn.label)
+            .setStyle(btn.style)
+            .setDisabled(true) // now this works
+            )
+        );
+        await interaction.message.edit({ components: [disabledRow] });
+
+        // Reply to interaction so it doesn't fail
+        await interaction.reply({ content: `Submission saved with level: ${tier}`, ephemeral: true });
+
+        // Remove from memory
+        delete pendingSubmissions[msgId];
     }
 }
+//
+
 // Validation
 function isValid(url) {
     try {
@@ -95,7 +163,7 @@ async function validateUrl(url) {
     return true
 }
 
-function storeJSON(message, msgUrl) {
+function storeJSON(submission, tier) {
     const filePath = path.join(__dirname, "..", "imgCollection.json")
     let data = {}
 
@@ -106,7 +174,7 @@ function storeJSON(message, msgUrl) {
         try {
             data = JSON.parse(raw);
         } catch (err) {
-            console.error("❌ Failed to parse existing JSON, initializing empty object:", err.message);
+            console.error("Failed to parse existing JSON, initializing empty object:", err.message);
             data = {};
         }
         }
@@ -120,9 +188,10 @@ function storeJSON(message, msgUrl) {
     // Generate unique ID
     const id = `img_${Date.now()}_${randomUUID().slice(0, 8)}`;
     data[id] =  {
-            'url': msgUrl,
-            'author': message.author.globalName,
-            "authorId": message.author.id,
+            'url': submission.url,
+            'author': submission.author,
+            "authorId": submission.authorId,
+            tier,
             "timestamp": Date.now()
             }
     //JSON.stringify(obj);
